@@ -1,91 +1,84 @@
 import React from "react";
-import '@fortawesome/free-regular-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faReact, faDocker, faPython } from '@fortawesome/free-brands-svg-icons';
+import { faReact } from '@fortawesome/free-brands-svg-icons';
+import { faDatabase, faCode } from '@fortawesome/free-solid-svg-icons';
 import Chip from '@mui/material/Chip';
 import '../assets/styles/Expertise.scss';
 
-const labelsFirst = [
-    "React",
-    "TypeScript",
-    "JavaScript",
-    "HTML5",
-    "CSS3",
-    "SASS",
-    "Flask",
-    "Python",
-    "SQL",
-    "PostgreSQL",
-    "Postman"
-];
-
-const labelsSecond = [
-    "Git",
-    "GitHub Actions",
-    "Docker",
-    "AWS",
-    "Azure",
-    "Linux",
-    "Snowflake",
-    "Pandas",
-    "Selenium",
-];
-
-const labelsThird = [
-    "OpenAI",
-    "Groq",
-    "LangChain",
-    "Qdrant",
-    "Hugging Face",
-    "LlamaIndex",
-    "Streamlit",
+const expertiseAreas = [
+  {
+    icon: faReact,
+    title: "Full Stack Web Development",
+    description:
+      "Building responsive, production-ready web applications with React.js, Next.js, Node.js, and Express.js — from reusable UI components to secure RESTful APIs and role-based workflows.",
+    labels: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "REST APIs",
+    ],
+  },
+  {
+    icon: faDatabase,
+    title: "Backend, Databases & Integrations",
+    description:
+      "Designing scalable backend modules, database schemas, JWT authentication, role-based access control, online payments with Razorpay, and cloud asset management with Cloudinary.",
+    labels: [
+      "MongoDB",
+      "Firebase",
+      "JWT",
+      "Razorpay",
+      "Cloudinary",
+      "Git",
+      "GitHub",
+    ],
+  },
+  {
+    icon: faCode,
+    title: "DSA, Problem Solving & Core CS",
+    description:
+      "Strong foundation in Data Structures, Algorithms, and Object-Oriented Programming with 300+ DSA problems solved across LeetCode and GeeksforGeeks, alongside hackathon and coding club leadership.",
+    labels: [
+      "Java",
+      "Python",
+      "C",
+      "DSA (300+ Solved)",
+      "OOP",
+      "VS Code",
+      "IntelliJ",
+    ],
+  },
 ];
 
 function Expertise() {
-    return (
+  return (
     <div className="container" id="expertise">
-        <div className="skills-container">
-            <h1>Expertise</h1>
-            <div className="skills-grid">
-                <div className="skill">
-                    <FontAwesomeIcon icon={faReact} size="3x"/>
-                    <h3>Full Stack Web Development</h3>
-                    <p>I have built a diverse array of web applications from scratch using modern technologies such as React and Flask. I have a strong proficiency in the SDLC process and frontend + backend development.</p>
-                    <div className="flex-chips">
-                        <span className="chip-title">Tech stack:</span>
-                        {labelsFirst.map((label, index) => (
-                            <Chip key={index} className='chip' label={label} />
-                        ))}
-                    </div>
-                </div>
-
-                <div className="skill">
-                    <FontAwesomeIcon icon={faDocker} size="3x"/>
-                    <h3>DevOps & Automation</h3>
-                    <p>Once the application is built, I help clients set up DevOps testing, CI/CD pipelines, and deployment automation to support the successful Go-Live.</p>
-                    <div className="flex-chips">
-                        <span className="chip-title">Tech stack:</span>
-                        {labelsSecond.map((label, index) => (
-                            <Chip key={index} className='chip' label={label} />
-                        ))}
-                    </div>
-                </div>
-
-                <div className="skill">
-                    <FontAwesomeIcon icon={faPython} size="3x"/>
-                    <h3>GenAI & LLM</h3>
-                    <p>Stay relevant in the market by leveraging the latest AI models in your projects. I have professional experience building enterprise grade GenAI-enabled solutions to empower intelligent decision making.</p>
-                    <div className="flex-chips">
-                        <span className="chip-title">Tech stack:</span>
-                        {labelsThird.map((label, index) => (
-                            <Chip key={index} className='chip' label={label} />
-                        ))}
-                    </div>
-                </div>
+      <div className="skills-container">
+        <h1>Expertise</h1>
+        <div className="skills-grid">
+          {expertiseAreas.map((area) => (
+            <div className="skill" key={area.title}>
+              <FontAwesomeIcon icon={area.icon} size="3x" />
+              <h3>{area.title}</h3>
+              <p>{area.description}</p>
+              <div className="flex-chips">
+                <span className="chip-title">Tech stack:</span>
+                {area.labels.map((label) => (
+                  <Chip key={label} className="chip" label={label} />
+                ))}
+              </div>
             </div>
+          ))}
         </div>
+      </div>
     </div>
-    );
+  );
 }
 
 export default Expertise;
